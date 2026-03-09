@@ -5,7 +5,7 @@ const OMDB_API_KEY = "a38eb641";
 const OMDB_API_URL = "http://img.omdbapi.com/?apikey=a38eb641s&";
 
 
-fetch("OMDB_API_URL")
+fetch(OMDB_API_URL)
     .then(response => {
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
