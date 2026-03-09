@@ -2,7 +2,7 @@
 // http://img.omdbapi.com/?apikey=a38eb641&
 
 const OMDB_API_KEY = "a38eb641";
-const OMDB_API_URL = "http://img.omdbapi.com/?apikey=a38eb641s&";
+const OMDB_API_URL = "http://www.omdbapi.com/?apikey=a38eb641&s=Guardians";
 
 
 fetch(OMDB_API_URL)
