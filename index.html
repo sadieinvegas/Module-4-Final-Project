@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/2d2fa40286.js" crossorigin="anonymous"></script>
+    <script src="movies.js"></script>
+    <script src="index.js"></script>
+
+</head>
+<body>
+   <div id="landing-page">
+    <nav>
+        <figure>
+            <img id="personal-logo" src="SJ Logo.png" alt="">
+        </figure>
+        <ul class="nav__link--list">
+            <li class="nav__link">
+                <a href="#" class="
+                nav__link--anchor
+                link__hover-effect
+                link__hover-eeffects--black
+                ">Home</a>
+            </li>
+            <li class="nav__link">
+                <a href="#" class="
+                nav__link--anchor
+                link__hover-effect
+                link__hover-eeffects--black
+                ">About</a>
+            </li>
+            <li class="nav__link">
+                <a href="#" class="
+                nav__link--anchor
+                link__hover-effect
+                link__hover-eeffects--black
+                ">Contact</a>
+            </li>
+        </ul>
+    </nav>
+    
+    <header class="header">
+        <div class="header__content">
+            <h1 class=>The Largest Movie Library</h1>
+            <h2>Search for <span class="pink">Movies</span></h2>
+            </div>
+        <div>  
+        <input type="search" id="site-search" placeholder="Explore Titles" onkeyup="filterList()">
+        <button type="submit" class="submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+   </div>
+   <div class="movies__header">
+        <h2 class="section__title movies--title">
+            All
+            <span class="pink">Movies</span>
+        </h2>
+
+    <select id="filter" onchange="filterMovies(event)">
+    <option value="" disabled selected>Sort</option>
+    <option value="NEW_TO_OLD">Date, New to Old</option>
+    <option value="OLD_TO_NEW">Date, Old to New</option>
+   </select>
+   </div>
+   
+
+   <footer>
+    <div class="container">
+        <div class="row footer__row">
+    <figure>
+        <img class="footer__logo--img" src="SJ Logo.png" alt="">
+    </figure>
+    <div class="footer__copyright">Copyright © 2026 Sadie Jurak</div>
+   </footer>
+</body>
+
+</html>
