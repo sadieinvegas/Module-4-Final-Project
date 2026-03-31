@@ -11,7 +11,8 @@
 
 <body>
    <div id="landing-page">
-    <nav>
+    <div class="nav-wrapper">
+    <nav class="main-menu">
         <figure>
             <img id="personal-logo" src="SJ Logo.png" alt="">
         </figure>
@@ -39,23 +40,31 @@
             </li>
         </ul>
     </nav>
+    </div>
+
+    <div class="movies movies__loading">
+    <i class="fas fa-spinner movies__loading--spinner"></i>
+   </div>
+
 
     <header class="header">
         <div class="header__content">
-            <h1 class=>The Largest Movie Library</h1>
+            <h1>The Largest Movie Library</h1>
             <h2>Search for <span class="pink">Movies</span></h2>
             </div>
         <div>  
 
-        <input type="text" id="searchInput" placeholder="Search by Title"/>
-        <button id="searchBtn" type="button" class="submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </div>
-        <div id="moviesGrid"></div>
-    </header>
+    <input class="site-search" type="text" id="searchInput" placeholder="Search by Title"/>
+    <button id="searchBtn" type="button" class="submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        
+    
 
-   </div>
-   <div class="movies__header">
-        <h2 class="section__title movies--title">
+    </div> 
+
+
+
+     <div class="movies__header">
+        <h2 class="movies__sort">
             All
             <span class="pink">Movies</span>
         </h2>
@@ -66,9 +75,16 @@
     <option value="OLD_TO_NEW">Date, Old to New</option>
    </select>
    </div>
+
+   <div id="moviesGrid"></div>
+        
+</header>
+
    
 
-   <footer>
+   
+
+ <footer>
     <div class="container">
         <div class="row footer__row">
     <figure>
@@ -78,6 +94,7 @@
    </footer>
 
 </body>
+
 <script src="movies.js"></script>
 
 </html>

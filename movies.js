@@ -19,6 +19,8 @@ searchInput.addEventListener("keypress", function (event) {
 });
 
 function fetchMovies(searchTerm){
+
+    showLoading();
     const url = OMDB_API_URL + searchTerm;
     console.log("Fetching:", url);
 
@@ -39,18 +41,20 @@ function fetchMovies(searchTerm){
     }
             
     function renderMovies(movies) {
-        moviesGrid.innerHTML = "";
-        movies.forEach(movie => {
-            const movieCard = document.createElement("div");
-
-        movieCard.innerHTML = `
-        <h3>${movie.Title}</h3>
-        <p>${movie.Year}</p>
-        <img src="${movie.Poster}" alt="${movie.Title}" />
-        `;
-        moviesGrid.appendChild(movieCard);
-        });
-    }       
+         moviesGrid.innerHTML = ""; 
+         movies.forEach(movie => { 
+            const movieCard = document.createElement("div"); 
+            movieCard.classList.add("movie-card"); 
+            movieCard.innerHTML = `
+            <div class="movie-card__img-wrapper"> 
+            <img src="${movie.Poster}" alt="${movie.Title}" /> 
+            <div class="movie-overlay"> <p>${movie.Title}</p> 
+            <span>${movie.Year}</span> </div> 
+            </div> 
+            `;
+             moviesGrid.appendChild(movieCard); 
+             }); 
+             }    
           
     const searchBtn = document.getElementById('searchBtn');
 
@@ -62,5 +66,49 @@ function fetchMovies(searchTerm){
         }
         fetchMovies(query);
     });
-            
-   
+      
+    function renderMovies(movies) { 
+        const filterSelect = document.getElementById('filter'); 
+        const filter = filterSelect.value; 
+        if (filter === 'NEW_TO_OLD') { 
+            movies.sort((a, b) => parseInt(b.Year) - parseInt(a.Year)); 
+        } else if (filter === 'OLD_TO_NEW') { 
+            movies.sort((a, b) => parseInt(a.Year) - parseInt(b.Year)); 
+        }
+
+        moviesGrid.innerHTML = "";
+        movies.forEach(movie => {
+            const movieCard = document.createElement("div");
+            movieCard.innerHTML = `
+            <img src="${movie.Poster}" alt="${movie.Title}" />
+            <h3>${movie.Title}</h3>
+            <p>${movie.Year}</p>
+            `;
+            moviesGrid.appendChild(movieCard);
+        });
+
+        document.body.classlist += ' movies__loading'
+
+}
+
+    document.getElementById('filter').addEventListener('change', () => {
+        const query = searchInput.value.trim();
+        if (query) {
+            fetchMovies(query);
+        }
+    });
+
+    function showLoading() {
+        moviesGrid.innerHTML = "";
+        for (let i = 0; i < 8; i++) {
+            const skeleton = document.createElement("div");
+            skeleton.classList.add("movie-card", "skeleton");
+
+            skeleton.innerHTML = `
+            <div class="skeleton-img"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text small"></div>
+            `;
+            moviesGrid.appendChild(skeleton);
+        }
+    }

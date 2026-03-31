@@ -48,7 +48,7 @@ div {
 
 h1 {
     font-size: 50px;
-    max-width: 730px;
+    width: 100%;
     font-weight: 700;
     line-height: 1.25;
     color: hotpink;
@@ -58,6 +58,7 @@ h1 {
 }
 
 h2 {
+    width: 100%;
     font-size: 30px;
     font-weight: 700;
     line-height: 1.5;
@@ -71,6 +72,10 @@ h2 {
     color: hotpink;
 }
 
+body {
+    margin: 0;
+}
+
 
 
 /*
@@ -81,18 +86,15 @@ LANDING PAGE
 
 #landing-page {
     min-height: 100vh;
+    width: 100%;
 }
 
 .header {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     width: 100%;
-    max-width: 1000px;
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
 }
-
-
 
 /* 
 
@@ -100,15 +102,20 @@ NAVIGATION
 
 */
 
-nav {
+.nav-wrapper {
+    width:100%;
+    background-color: #ffe6f7;
+}
+
+.main-menu {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     height: 100px;
 }
+
 
 #personal-logo {
     width: 60px;
@@ -135,10 +142,8 @@ nav {
     font-size: 20px;
 }
 
-body {
-    font-size: 14px;
-    font-weight: 400;
-}
+
+
 
 /*
 
@@ -146,7 +151,7 @@ Search Bar
 
 */
 
-#site-search {
+.site-search {
     width: 75%; 
     border: 1px solid #ddd; 
     margin-bottom: 12px; 
@@ -158,6 +163,7 @@ Search Bar
     padding-left: 25px;
     font-size: 30px;
     line-height: 48px;
+    box-sizing: border-box;
 }
 
 button {
@@ -201,12 +207,34 @@ select {
     border-radius: 4px;
     border: 1px solid #dcdfe6;
     color: hotpink;
+    font-weight: bold;
     height: 40px;
     line-height: 40px;
     outline: none;
     padding: 0 16px;
     width: 100%;
     max-width: 200px;
+}
+
+.movies__sort {
+    text-align: left;
+    margin-bottom: 0;
+    display: block;
+}
+
+/*
+
+Movie Display
+
+*/
+
+#moviesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10%;
+    padding: 20px;
+    margin-top: 40px;
+    margin-bottom: 400px;
 }
 
 
@@ -220,7 +248,6 @@ FOOTER
 footer {
     background-color: #242424;
     display: flex;
-    position: relative;
 }
 
 .footer__row {
@@ -242,6 +269,67 @@ footer {
     margin: 20px 0;
 }
 
+/*
+
+SKELETON LOADING STATE
+
+*/
+
+.skeleton {
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-img {
+    width: 100%;
+    height: 270px;
+    background: #fff;
+}
+
+.skeleton-text {
+    height: 15px;
+    background: #fff;
+    margin: 10px;
+    border-radius: 4px;
+}
+
+.skeleton-text.small {
+    width: 50%;
+}
+
+.movies__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 60px;
+    font-size: 60px;
+    color: hotpink;
+}
+
+.movies__loading--spinner {
+    display: none !important;
+}
+
+.movies__loading .movies__loading--spinner {
+    display: block;
+}
+
+.fa spinner {
+    animation: rotate 600ms infinite linear;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0); 
+    }
+    100% {
+        transform: rotate(360deg);
+     }
+}
+
+
+
+
+
 
 /* Small phones, tablets, large smart phones */
 
@@ -250,6 +338,28 @@ footer {
         font-size: 80px;
     }
     .header {
+        font-size: 20px;
+    }
+    .main-menu {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+    }
+    .nav__link--list {
+        margin-top: 10px;
+    }
+    #moviesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10%;
+        padding: 10px;
+        display: inline;
+    }
+    .site-search {
+        width: 100%;
+        font-size: 18px;
+        margin: auto;
+    }
+    button {
         font-size: 20px;
     }
 }
