@@ -3,85 +3,64 @@
 
 
 const OMDB_API_KEY = "a38eb641";
-const OMDB_API_URL = "http://www.omdbapi.com/?apikey=a38eb641&s=";
+const OMDB_API_URL = "https://www.omdbapi.com/?apikey=a38eb641&s=";
 
 const moviesGrid = document.getElementById('moviesGrid');
 const searchInput = document.getElementById('searchInput');
 
-function renderMovies(filteredMovies) {
-    moviesGrid.Grid.innerHTML = ' ';
-    if (filteredMovies.length === 0) {
-        moviesGrid.innerHTML = '<p class="no-movies">No Movies Found.</p>';
-        return;
-    }
-}
+searchInput.addEventListener("keypress", function (event) {
+    if (event.key === "Enter") {
+        const query = searchInput.value.trim();
 
-
-fetch(OMDB_API_URL)
-    .then(response => {
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+        if (query !== "") {
+            fetchMovies(query);
         }
-        return response.json();
-    })
+    }
+});
+
+function fetchMovies(searchTerm){
+    const url = OMDB_API_URL + searchTerm;
+    console.log("Fetching:", url);
+
+    fetch(url)
+    .then(response => response.json())
     .then(data => {
-        console.log(data);
-        if (data.response === "True") {
-            console.log(`Title: ${data.Title}`);
-            console.log(`Year: ${data.Year}`);
-            console.log(`Plot: ${data.Plot}`);
+        console.log("API response:", data);
+
+        if (data.Response === "True") {
+            renderMovies(data.Search);
         } else {
-            console.log(`Error: ${data.Error}`);
+            moviesGrid.innerHTML = "<p>No Movies Found.</p>";
         }
-    });
-
-    function getMovies() {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve([
-
-{
-  "Title": "Guardians of the Galaxy Vol. 2",
-  "Year": "2017",
-  "Rated": "PG-13",
-  "Released": "05 May 2017",
-  "Runtime": "136 min",
-  "Genre": "Action, Adventure, Comedy",
-  "Director": "James Gunn",
-  "Writer": "James Gunn, Dan Abnett, Andy Lanning",
-  "Actors": "Chris Pratt, Zoe Saldaña, Dave Bautista",
-  "Plot": "The Guardians struggle to keep together as a team while dealing with their personal family issues, notably Star-Lord's encounter with his father, the ambitious celestial being Ego.",
-  "Language": "English",
-  "Country": "United States",
-  "Awards": "Nominated for 1 Oscar. 15 wins & 60 nominations total",
-  "Poster": "https://m.media-amazon.com/images/M/MV5BNWE5MGI3MDctMmU5Ni00YzI2LWEzMTQtZGIyZDA5MzQzNDBhXkEyXkFqcGc@._V1_SX300.jpg",
-  "Ratings": [
-    {
-      "Source": "Internet Movie Database",
-      "Value": "7.6/10"
-    },
-    {
-      "Source": "Rotten Tomatoes",
-      "Value": "85%"
-    },
-    {
-      "Source": "Metacritic",
-      "Value": "67/100"
-    }
-  ],
-  "Metascore": "67",
-  "imdbRating": "7.6",
-  "imdbVotes": "823,054",
-  "imdbID": "tt3896198",
-  "Type": "movie",
-  "DVD": "N/A",
-  "BoxOffice": "$389,813,101",
-  "Production": "N/A",
-  "Website": "N/A",
-  "Response": "True"
-}
-])
         })
-    })
-};
+        .catch(error => {
+            console.error("Error:", error);
+        });
+    }
+            
+    function renderMovies(movies) {
+        moviesGrid.innerHTML = "";
+        movies.forEach(movie => {
+            const movieCard = document.createElement("div");
+
+        movieCard.innerHTML = `
+        <h3>${movie.Title}</h3>
+        <p>${movie.Year}</p>
+        <img src="${movie.Poster}" alt="${movie.Title}" />
+        `;
+        moviesGrid.appendChild(movieCard);
+        });
+    }       
+          
+    const searchBtn = document.getElementById('searchBtn');
+
+    searchBtn.addEventListener("click", () => {
+        const query = searchInput.value.trim();
+        if (!query) {
+            alert("Please enter movie title");
+            return;
+        }
+        fetchMovies(query);
+    });
+            
    

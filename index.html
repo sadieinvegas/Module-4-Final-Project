@@ -6,7 +6,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://kit.fontawesome.com/2d2fa40286.js" crossorigin="anonymous"></script>
-    <script src="movies.js"></script>
+    
 </head>
 
 <body>
@@ -47,21 +47,10 @@
             </div>
         <div>  
 
-        <input type="search" id="site-search" placeholder="Search by Title" onkeyup="filterMovies()">
-        
-        <script>
-        function filterMovies(event) {
-            const inputValue = event.target.value;
-            console.log("Filtering with: " + inputValue);
-        }
-        document.addEventListener('DOMContentLoaded', (event) => {
-            searchInput.addEventListener('keyup', filterMovies);
-        });
-        </script>
-    
-        <button type="submit" class="submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <input type="text" id="searchInput" placeholder="Search by Title"/>
+        <button id="searchBtn" type="button" class="submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
-        <div id="results"></div>
+        <div id="moviesGrid"></div>
     </header>
 
    </div>
@@ -89,5 +78,6 @@
    </footer>
 
 </body>
+<script src="movies.js"></script>
 
 </html>
